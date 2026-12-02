@@ -22,6 +22,11 @@
 
     return result;
 }
+function resetError(controlName) {
+    var control = document.getElementById(controlName);
+    control.style.color = "black";
+    control.style.borderColor = "";
+}
 
 
 // בדיקת שם פרטי
