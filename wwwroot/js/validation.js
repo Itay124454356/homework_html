@@ -1,235 +1,289 @@
-﻿function validate() {
-    var fname = fNameOK();
-    var lname = lNameOK();
-    var email = EmailOK();
-    var password = PasswordOK();
-    var password2 = Password2OK();
-    var phone = PhoneOK();
-    var pref = PrefOK();
-    var day = birthDayOK();
-    var month = birthMonthOK();
-    var year = birthYearOK();
-    var gender = GenderOK();
-    var terms = TermsOK();
+window.onload = pageInitilize;
 
-    var result = fname && lname && email && password &&
-        password2 && phone && pref && day && month &&
-        year && gender && terms;
+function pageInitilize() {
+    yearInitilize();
+    monthInitilize();
+    dayInitilize();
+    mobilePrefInitilize();
+}
 
-    if (result) {
-        alert("Validation OK");
+function yearInitilize() {
+
+    var bYear = document.getElementById("year");
+
+    const minAge = 10;
+    const maxYear = new Date().getFullYear() - minAge;
+    const minYear = new Date().getFullYear() - 122;
+
+    for (var i = maxYear; i >= minYear; i--) {
+        var option = document.createElement("option");
+        option.value = i;
+        option.text = i;
+        bYear.appendChild(option);
     }
 
-    return result;
-}
-function resetError(controlName) {
-    var control = document.getElementById(controlName);
-    control.style.color = "black";
-    control.style.borderColor = "";
+    var defaultUserAge = 20;
+    var defaultYear = defaultUserAge - minAge;
+    bYear.selectedIndex = defaultYear;
 }
 
+function monthInitilize() {
 
-// בדיקת שם פרטי
-function fNameOK() {
-    var fname = document.getElementById("firstName");
+    var bMonth = document.getElementById("month");
 
-    if (fname.value.length == 0) {
-        fname.style.color = "red";
-        fname.style.borderColor = "red";
-        return false;
+    for (var i = 1; i <= 12; i++) {
+        var option = document.createElement("option");
+        option.value = i;
+        option.text = i;
+        bMonth.appendChild(option);
     }
 
-    fname.style.color = "black";
-    fname.style.borderColor = "";
-    return true;
+    bMonth.selectedIndex = 2;
 }
 
+function dayInitilize() {
 
-// בדיקת שם משפחה
-function lNameOK() {
-    var lname = document.getElementById("lastName");
+    var bDay = document.getElementById("day");
+    var bMonth = document.getElementById("month");
+    var bYear = document.getElementById("year");
 
-    if (lname.value.length == 0) {
-        lname.style.color = "red";
-        lname.style.borderColor = "red";
-        return false;
+    var oldDay = bDay.value;
+    var numOfDays = 31;
+
+    switch (bMonth.value) {
+
+        case '4':
+        case '6':
+        case '9':
+        case '11':
+            numOfDays = 30;
+            break;
+
+        case '2':
+            if (isLeapYear(parseInt(bYear.value))) {
+                numOfDays = 29;
+            }
+            else {
+                numOfDays = 28;
+            }
+            break;
     }
 
-    lname.style.color = "black";
-    lname.style.borderColor = "";
-    return true;
-}
+    bDay.innerHTML = "";
 
-
-// בדיקת אימייל
-function EmailOK() {
-    var email = document.getElementById("userEmail");
-
-    if (email.value.length == 0 || email.validity.valid == false) {
-        email.style.color = "red";
-        email.style.borderColor = "red";
-        return false;
+    for (var i = 1; i <= numOfDays; i++) {
+        var option = document.createElement("option");
+        option.value = i;
+        option.text = i;
+        bDay.appendChild(option);
     }
 
-    email.style.color = "black";
-    email.style.borderColor = "";
-    return true;
+    if (oldDay != "" && parseInt(oldDay) <= numOfDays) {
+        bDay.value = oldDay;
+    }
 }
 
+function mobilePrefInitilize() {
 
-// בדיקת סיסמה
-function PasswordOK() {
-    var password = document.getElementById("userpassword");
+    var prefs = ["050", "052", "053", "054", "055", "058", "059"];
+    var mPref = document.getElementById("mPhonePref");
 
-    if (password.value.length == 0) {
-        password.style.color = "red";
-        password.style.borderColor = "red";
-        return false;
+    for (var i = 0; i < prefs.length; i++) {
+        var option = document.createElement("option");
+        option.value = prefs[i];
+        option.text = prefs[i];
+        mPref.appendChild(option);
     }
 
-    password.style.color = "black";
-    password.style.borderColor = "";
-    return true;
+    mPref.selectedIndex = 1;
 }
 
+function showPassword() {
+    var uPass = document.getElementById("uPass");
+    var checkbox = document.getElementById("checkboxID");
 
-// בדיקת אימות סיסמה
-function Password2OK() {
-    var password = document.getElementById("userpassword");
-    var password2 = document.getElementById("userpassword2");
-
-    if (password2.value.length == 0 || password2.value != password.value) {
-        password2.style.color = "red";
-        password2.style.borderColor = "red";
-        return false;
-    }
-
-    password2.style.color = "black";
-    password2.style.borderColor = "";
-    return true;
-}
-
-
-// הצגת והסתרת סיסמה
-function ShowPassword() {
-    var show = document.getElementById("showPassword");
-    var password = document.getElementById("userpassword");
-
-    if (show.checked == true) {
-        password.type = "text";
+    if (checkbox.checked) {
+        uPass.type = "text";
     }
     else {
-        password.type = "password";
+        uPass.type = "password";
     }
 }
 
+function validate() {
+    var fName = fNameOK();
+    var lName = lNameOK();
+    var uEmail = uEmailOK();
+    var uPass = uPassOK();
+    var confirmPass = confirmPassOK();
+    var uMobile = uMobileOK();
+    var bDate = bDateOK();
 
-// בדיקת מספר טלפון
-function PhoneOK() {
-    var phone = document.getElementById("userPhone");
+    return fName && lName && uEmail && uPass && confirmPass && uMobile && bDate;
+}
 
-    if (phone.value.length != 7 || isNaN(phone.value)) {
-        phone.style.color = "red";
-        phone.style.borderColor = "red";
+function resetError(id) {
+    document.getElementById(id).style.borderColor = "";
+    document.getElementById(id + "_error").innerHTML = "";
+}
+
+function showError(id, msg) {
+    document.getElementById(id).style.borderColor = "red";
+    document.getElementById(id + "_error").innerHTML = msg;
+}
+
+function fNameOK() {
+
+    var fname = document.getElementById("fName");
+
+    resetError("fName");
+    if (fname.value.length == 0) {
+        showError("fName", "חסר שם פרטי!");
         return false;
     }
 
-    phone.style.color = "black";
-    phone.style.borderColor = "";
     return true;
 }
 
+function lNameOK() {
 
-// בדיקת קידומת טלפון
-function PrefOK() {
-    var pref = document.getElementById("pref");
+    var lname = document.getElementById("lName");
 
-    if (pref.value.length == 0) {
-        pref.style.color = "red";
-        pref.style.borderColor = "red";
+    resetError("lName");
+    if (lname.value.length == 0) {
+        showError("lName", "חסר שם משפחה!");
         return false;
     }
 
-    pref.style.color = "black";
-    pref.style.borderColor = "";
     return true;
 }
 
+function uEmailOK() {
 
-// בדיקת יום לידה
-function birthDayOK() {
-    var day = document.getElementById("birthDay");
+    var uemail = document.getElementById("uEmail");
 
-    if (day.value < 1 || day.value > 31) {
-        day.style.color = "red";
-        day.style.borderColor = "red";
+    resetError("uEmail");
+    if (uemail.value.length == 0) {
+        showError("uEmail", "חסר אימייל!");
         return false;
     }
 
-    day.style.color = "black";
-    day.style.borderColor = "";
     return true;
 }
 
+function uPassOK() {
 
-// בדיקת חודש לידה
-function birthMonthOK() {
-    var month = document.getElementById("birthMonth");
+    var upass = document.getElementById("uPass");
 
-    if (month.value < 1 || month.value > 12) {
-        month.style.color = "red";
-        month.style.borderColor = "red";
+    resetError("uPass");
+    if (upass.value.length == 0) {
+        showError("uPass", "חסר סיסמא!");
         return false;
     }
 
-    month.style.color = "black";
-    month.style.borderColor = "";
+    if (upass.value.length < 6) {
+        showError("uPass", "סיסמא חייבת להכיל לפחות 6 תווים!");
+        return false;
+    }
+
+    for (var i = 0; i < upass.value.length; i++) {
+        var c = upass.value[i];
+        if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') && !(c >= '0' && c <= '9')) {
+            showError("uPass", "סיסמא חייבת להכיל אותיות באנגלית וספרות בלבד!");
+            return false;
+        }
+    }
+
     return true;
 }
 
+function confirmPassOK() {
 
-// בדיקת שנת לידה
-function birthYearOK() {
-    var year = document.getElementById("birthYear");
+    var upass = document.getElementById("uPass");
+    var confirmpass = document.getElementById("confirmPassword");
 
-    if (year.value < 2015 || year.value > 2026) {
-        year.style.color = "red";
-        year.style.borderColor = "red";
+    resetError("confirmPassword");
+    if (confirmpass.value.length == 0) {
+        showError("confirmPassword", "חסר אימות סיסמא!");
         return false;
     }
 
-    year.style.color = "black";
-    year.style.borderColor = "";
+    if (confirmpass.value != upass.value) {
+        showError("confirmPassword", "הסיסמאות לא תואמות!");
+        return false;
+    }
+
     return true;
 }
 
+function uMobileOK() {
 
-// בדיקת מגדר
-function GenderOK() {
-    var male = document.getElementById("male");
-    var female = document.getElementById("female");
+    var umobile = document.getElementById("uMobile");
 
-    if (male.checked == false && female.checked == false) {
-        male.style.outline = "1px solid red";
-        female.style.outline = "1px solid red";
+    resetError("uMobile");
+    if (umobile.value.length == 0) {
+        showError("uMobile", "חסר טלפון!");
         return false;
     }
 
-    male.style.outline = "";
-    female.style.outline = "";
+    if (umobile.value.length != 7) {
+        showError("uMobile", "מספר טלפון חייב להכיל 7 ספרות!");
+        return false;
+    }
+
+    for (var i = 0; i < umobile.value.length; i++) {
+        if (umobile.value[i] < '0' || umobile.value[i] > '9') {
+            showError("uMobile", "מספר טלפון חייב להכיל ספרות בלבד!");
+            return false;
+        }
+    }
+
     return true;
 }
 
+function bDateOK() {
 
-// בדיקת אישור תנאי שימוש
-function TermsOK() {
-    var terms = document.getElementById("terms");
+    var bDay = document.getElementById("day");
+    var bMonth = document.getElementById("month");
+    var bYear = document.getElementById("year");
 
-    if (terms.checked == false) {
-        terms.style.outline = "1px solid red";
-        return false;
+    resetError("day");
+    switch (bMonth.value) {
+
+        case '4':
+        case '6':
+        case '9':
+        case '11':
+            if (parseInt(bDay.value) == 31) {
+                showError("day", "*בחודש זה יש 30 יום בלבד");
+                return false;
+            }
+            break;
+
+        case '2':
+            if (isLeapYear(parseInt(bYear.value))) {
+                if (parseInt(bDay.value) > 29) {
+                    showError("day", "*בחודש זה יש 29 יום בלבד");
+                    return false;
+                }
+            }
+            else {
+                if (parseInt(bDay.value) > 28) {
+                    showError("day", "*בחודש זה יש 28 יום בלבד");
+                    return false;
+                }
+            }
+            break;
     }
 
-    terms.style.outline = "";
     return true;
+}
+
+function isLeapYear(uYear) {
+
+    if (((uYear % 4 == 0) && (uYear % 100 != 0)) || (uYear % 400 == 0)) {
+        return true;
+    }
+
+    return false;
 }
