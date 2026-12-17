@@ -287,3 +287,9 @@ function isLeapYear(uYear) {
 
     return false;
 }
+
+function recheck(id, validationFunction) {
+    if (document.getElementById(id + "_error").innerHTML != "") {
+        validationFunction();
+    }
+}
