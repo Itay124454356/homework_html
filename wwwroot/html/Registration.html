@@ -33,7 +33,7 @@
                         <tr>
                             <td align="right"><h3>טלפון:</h3></td>
                             <td>
-                                <input type="number" name="uMobile" id="uMobile" placeholder="טלפון נייד" oninput="recheck('uMobile', uMobileOK)" />
+                                <input type="number" name="uMobile" id="uMobile" placeholder="טלפון נייד" />
                                 <select id="mPhonePref" name="mPhonePref" style="padding:3px"></select>
                             </td>
                             <td><div id="uMobile_error" style="color:red"></div></td>
@@ -41,9 +41,9 @@
                         <tr>
                             <td align="right"><h3>תאריך לידה:</h3></td>
                             <td>
-                                <select id="day" name="day" onchange="recheck('day', bDateOK)"></select>
-                                <select id="month" name="month" onchange="dayInitilize(); recheck('day', bDateOK)"></select>
-                                <select id="year" name="year" onchange="dayInitilize(); recheck('day', bDateOK)"></select>
+                                <select id="day" name="day"></select>
+                                <select id="month" name="month" onchange="dayInitilize()"></select>
+                                <select id="year" name="year" onchange="dayInitilize()"></select>
                             </td>
                             <td><div id="day_error" style="color:red"></div></td>
                         </tr>
@@ -72,23 +72,23 @@
                     <table border="1" cellpadding="10" align="center" dir="rtl" style="width:100%">
                         <tr>
                             <td align="right"><h3>שם פרטי:</h3></td>
-                            <td><input type="text" name="fName" id="fName" placeholder="שם פרטי" oninput="recheck('fName', fNameOK)" /></td>
+                            <td><input type="text" name="fName" id="fName" placeholder="שם פרטי" /></td>
                             <td><div id="fName_error" style="color:red"></div></td>
                         </tr>
                         <tr>
                             <td align="right"><h3>שם משפחה:</h3></td>
-                            <td><input type="text" name="lName" id="lName" placeholder="שם משפחה" oninput="recheck('lName', lNameOK)" /></td>
+                            <td><input type="text" name="lName" id="lName" placeholder="שם משפחה" /></td>
                             <td><div id="lName_error" style="color:red"></div></td>
                         </tr>
                         <tr>
                             <td align="right"><h3>Email:</h3></td>
-                            <td><input type="text" name="uEmail" id="uEmail" placeholder="Email" oninput="recheck('uEmail', uEmailOK)" /></td>
+                            <td><input type="text" name="uEmail" id="uEmail" placeholder="Email" /></td>
                             <td><div id="uEmail_error" style="color:red"></div></td>
                         </tr>
                         <tr>
                             <td align="right"><h3>סיסמא:</h3></td>
                             <td>
-                                <input type="password" name="uPass" id="uPass" placeholder="סיסמא" oninput="recheck('uPass', uPassOK); recheck('confirmPassword', confirmPassOK)" />
+                                <input type="password" name="uPass" id="uPass" placeholder="סיסמא" />
                                 <br />
                                 <input type="checkbox" id="checkboxID" onclick="showPassword()" /> show password
                             </td>
@@ -96,7 +96,7 @@
                         </tr>
                         <tr>
                             <td align="right"><h3>אימות סיסמא:</h3></td>
-                            <td><input type="password" name="confirmPassword" id="confirmPassword" placeholder="אימות סיסמא" oninput="recheck('confirmPassword', confirmPassOK)" /></td>
+                            <td><input type="password" name="confirmPassword" id="confirmPassword" placeholder="אימות סיסמא" /></td>
                             <td><div id="confirmPassword_error" style="color:red"></div></td>
                         </tr>
                     </table>
