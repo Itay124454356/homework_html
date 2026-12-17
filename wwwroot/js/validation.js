@@ -1,5 +1,7 @@
 window.onload = pageInitilize;
 
+var submitted = false;
+
 function pageInitilize() {
     yearInitilize();
     monthInitilize();
@@ -141,6 +143,7 @@ function showPassword() {
 }
 
 function validate() {
+    submitted = true;
     var fName = fNameOK();
     var lName = lNameOK();
     var uEmail = uEmailOK();
@@ -318,7 +321,7 @@ function isLeapYear(uYear) {
     return false;
 }
 function recheck(id, validationFunction) {
-    if (document.getElementById(id + "_error").innerHTML != "") {
+    if (submitted == true) {
         validationFunction();
     }
 }
