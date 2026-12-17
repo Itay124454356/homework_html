@@ -5,6 +5,35 @@ function pageInitilize() {
     monthInitilize();
     dayInitilize();
     mobilePrefInitilize();
+
+    document.getElementById("fName").oninput = function() {
+        recheck("fName", fNameOK);
+    };
+
+    document.getElementById("lName").oninput = function() {
+        recheck("lName", lNameOK);
+    };
+
+    document.getElementById("uEmail").oninput = function() {
+        recheck("uEmail", uEmailOK);
+    };
+
+    document.getElementById("uPass").oninput = function() {
+        recheck("uPass", uPassOK);
+        recheck("confirmPassword", confirmPassOK);
+    };
+
+    document.getElementById("confirmPassword").oninput = function() {
+        recheck("confirmPassword", confirmPassOK);
+    };
+
+    document.getElementById("uMobile").oninput = function() {
+        recheck("uMobile", uMobileOK);
+    };
+
+    document.getElementById("day").onchange = function() {
+        recheck("day", bDateOK);
+    };
 }
 
 function yearInitilize() {
@@ -81,6 +110,7 @@ function dayInitilize() {
     if (oldDay != "" && parseInt(oldDay) <= numOfDays) {
         bDay.value = oldDay;
     }
+    recheck("day", bDateOK);
 }
 
 function mobilePrefInitilize() {
@@ -286,4 +316,9 @@ function isLeapYear(uYear) {
     }
 
     return false;
+}
+function recheck(id, validationFunction) {
+    if (document.getElementById(id + "_error").innerHTML != "") {
+        validationFunction();
+    }
 }
