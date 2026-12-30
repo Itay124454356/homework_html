@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SignUp</title>
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <script src="../js/validation.js"></script>
+</head>
+<body>
+    <div class="container">
+
+        <a href="../images/image5.png"><img src="../images/image5.png" alt="LOGO" height="80" /></a>
+
+        <h1 class="text-center">דף הרשמה</h1>
+
+        <form id="form1" action="tables.html" onsubmit="return validate()">
+
+            <!-- שורה 1 -->
+            <div class="row">
+                <div class="col-md-6">
+                    שם פרטי:
+                    <input type="text" class="form-control" name="fName" id="fName" />
+                    <div id="fName_error" style="color:red"></div>
+                </div>
+                <div class="col-md-6">
+                    שם משפחה:
+                    <input type="text" class="form-control" name="lName" id="lName" />
+                    <div id="lName_error" style="color:red"></div>
+                </div>
+            </div>
+
+            <!-- שורה 2 -->
+            <div class="row">
+                <div class="col-md-6">
+                    סיסמא:
+                    <input type="password" class="form-control" name="uPass" id="uPass" />
+                    <input type="checkbox" id="checkboxID" onclick="showPassword()" /> הצג סיסמא
+                    <div id="uPass_error" style="color:red"></div>
+                </div>
+                <div class="col-md-6">
+                    אימות סיסמא:
+                    <input type="password" class="form-control" name="confirmPassword" id="confirmPassword" />
+                    <div id="confirmPassword_error" style="color:red"></div>
+                </div>
+            </div>
+
+            <!-- שורה 3 -->
+            <div class="row">
+                <div class="col-md-6">
+                    Email:
+                    <input type="text" class="form-control" name="uEmail" id="uEmail" />
+                    <div id="uEmail_error" style="color:red"></div>
+                </div>
+                <div class="col-md-6">
+                    טלפון:
+                    <select id="mPhonePref" name="mPhonePref"></select>
+                    <input type="number" class="form-control" name="uMobile" id="uMobile" />
+                    <div id="uMobile_error" style="color:red"></div>
+                </div>
+            </div>
+
+            <!-- שורה 4 -->
+            <div class="row">
+                <div class="col-md-6">
+                    תאריך לידה:
+                    <select id="day" name="day"></select>
+                    <select id="month" name="month" onchange="dayInitilize()"></select>
+                    <select id="year" name="year" onchange="dayInitilize()"></select>
+                    <div id="day_error" style="color:red"></div>
+                </div>
+                <div class="col-md-6">
+                    מגדר:
+                    <input type="radio" id="male" name="gender" value="male" /> זכר
+                    <input type="radio" id="female" name="gender" value="female" /> נקבה
+                </div>
+            </div>
+
+            <br />
+            <input type="checkbox" id="termsID" name="terms" /> אני מאשר את תנאי השימוש
+            <br />
+            <input type="submit" id="submit" class="btn btn-primary" value="סיים הרשמה" />
+
+        </form>
+    </div>
+</body>
+</html>
